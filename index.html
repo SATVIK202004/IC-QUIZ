@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indian Polity Quiz — Exam Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#080C14;--card:#111827;--card2:#1A2335;--border:#1F2E48;
+    --gold:#C9973A;--gold-dim:#8A6525;--text:#E2D9C9;--muted:#7A8A9E;
+    --green:#22C55E;--red:#EF4444;--blue:#3B82F6;
+    --radius:14px;--shadow:0 8px 40px rgba(0,0,0,0.5);
+  }
+  html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+
+  /* BACKGROUND */
+  body::before{
+    content:'';position:fixed;inset:0;
+    background:radial-gradient(ellipse 80% 50% at 20% 0%,rgba(201,151,58,0.06) 0%,transparent 60%),
+               radial-gradient(ellipse 60% 40% at 80% 100%,rgba(59,130,246,0.05) 0%,transparent 60%);
+    pointer-events:none;z-index:0;
+  }
+
+  /* SCREENS */
+  .screen{display:none;min-height:100vh;position:relative;z-index:1}
+  .screen.active{display:block}
+
+  /* HOME */
+  #home{padding:40px 20px 60px}
+  .home-header{text-align:center;margin-bottom:50px}
+  .home-header h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;letter-spacing:-0.02em;line-height:1.1}
+  .home-header h1 span{color:var(--gold)}
+  .home-header p{margin-top:10px;color:var(--muted);font-size:0.95rem;font-weight:300}
+  .badge{display:inline-block;background:rgba(201,151,58,0.15);border:1px solid rgba(201,151,58,0.3);color:var(--gold);font-size:0.7rem;font-weight:600;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:16px}
+
+  .sets-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;max-width:1000px;margin:0 auto 40px}
+  .set-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px;cursor:pointer;transition:all 0.25s;position:relative;overflow:hidden}
+  .set-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,151,58,0.04) 0%,transparent 60%);pointer-events:none}
+  .set-card:hover{border-color:var(--gold-dim);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,0.4)}
+  .set-icon{font-size:2rem;margin-bottom:14px}
+  .set-card h2{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;margin-bottom:6px;line-height:1.2}
+  .set-card p{color:var(--muted);font-size:0.82rem;line-height:1.5;margin-bottom:16px}
+  .set-meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .meta-pill{font-size:0.72rem;font-weight:500;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,0.06);color:var(--muted)}
+  .set-card .start-btn{margin-top:16px;width:100%;padding:10px;border-radius:8px;border:none;background:rgba(201,151,58,0.15);color:var(--gold);font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer;transition:all 0.2s;letter-spacing:0.05em}
+  .set-card .start-btn:hover{background:rgba(201,151,58,0.28)}
+  .set-card.best-score::after{content:attr(data-score);position:absolute;top:14px;right:14px;font-size:0.7rem;font-weight:600;color:var(--green);background:rgba(34,197,94,0.12);padding:3px 9px;border-radius:20px;border:1px solid rgba(34,197,94,0.25)}
+
+  /* SETTINGS BAR */
+  .settings-bar{max-width:1000px;margin:0 auto 30px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .toggle-group{display:flex;align-items:center;gap:8px;font-size:0.82rem;color:var(--muted)}
+  .toggle{width:38px;height:20px;background:var(--border);border-radius:20px;position:relative;cursor:pointer;transition:background 0.2s}
+  .toggle.on{background:var(--gold)}
+  .toggle::after{content:'';position:absolute;width:14px;height:14px;background:#fff;border-radius:50%;top:3px;left:3px;transition:left 0.2s;box-shadow:0 1px 3px rgba(0,0,0,0.3)}
+  .toggle.on::after{left:21px}
+  .settings-label{font-size:0.8rem;color:var(--muted);font-weight:500}
+
+  /* QUIZ SCREEN */
+  #quiz{padding:0}
+  .quiz-top{background:rgba(8,12,20,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:14px 24px;position:sticky;top:0;z-index:10}
+  .quiz-top-inner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:16px}
+  .back-btn{background:none;border:1px solid var(--border);color:var(--muted);padding:6px 14px;border-radius:8px;font-size:0.8rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;flex-shrink:0}
+  .back-btn:hover{border-color:var(--muted);color:var(--text)}
+  .quiz-info{flex:1;min-width:0}
+  .quiz-set-name{font-size:0.72rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:2px}
+  .quiz-progress-bar{height:5px;background:var(--border);border-radius:5px;overflow:hidden}
+  .quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),#E8B84B);border-radius:5px;transition:width 0.4s ease}
+  .quiz-stats{display:flex;gap:16px;align-items:center;flex-shrink:0}
+  .stat-item{text-align:center}
+  .stat-val{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;line-height:1}
+  .stat-lbl{font-size:0.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em}
+
+  .quiz-body{max-width:760px;margin:0 auto;padding:32px 20px 60px}
+  .q-counter{font-size:0.75rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px}
+  .q-counter span{color:var(--gold)}
+
+  /* TIMER */
+  .timer-wrap{margin-bottom:24px}
+  .timer-bar{height:6px;background:var(--border);border-radius:6px;overflow:hidden}
+  .timer-fill{height:100%;width:100%;border-radius:6px;transition:width 1s linear, background-color 1s;background:var(--gold)}
+  .timer-fill.warn{background:#F59E0B}
+  .timer-fill.danger{background:var(--red)}
+  .timer-text{font-size:0.7rem;color:var(--muted);margin-top:4px;text-align:right}
+
+  /* QUESTION */
+  .q-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 28px 24px;margin-bottom:22px;box-shadow:var(--shadow)}
+  .q-text{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;line-height:1.55;color:var(--text)}
+
+  /* OPTIONS */
+  .options{display:grid;gap:11px;margin-bottom:24px}
+  .opt{background:var(--card2);border:1.5px solid var(--border);border-radius:10px;padding:14px 18px;cursor:pointer;transition:all 0.18s;display:flex;align-items:center;gap:14px;font-size:0.9rem;font-weight:400;color:var(--text);text-align:left}
+  .opt:hover:not(.disabled){border-color:var(--gold-dim);background:rgba(201,151,58,0.06)}
+  .opt.selected{border-color:var(--gold);background:rgba(201,151,58,0.1)}
+  .opt.correct{border-color:var(--green)!important;background:rgba(34,197,94,0.1)!important;color:#4ADE80}
+  .opt.wrong{border-color:var(--red)!important;background:rgba(239,68,68,0.1)!important;color:#F87171}
+  .opt.show-correct{border-color:var(--green)!important;background:rgba(34,197,94,0.08)!important}
+  .opt.disabled{cursor:default}
+  .opt-label{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;flex-shrink:0;transition:all 0.18s;font-family:'DM Sans',sans-serif}
+  .opt.correct .opt-label{background:rgba(34,197,94,0.2);border-color:var(--green);color:var(--green)}
+  .opt.wrong .opt-label{background:rgba(239,68,68,0.2);border-color:var(--red);color:var(--red)}
+  .opt.show-correct .opt-label{background:rgba(34,197,94,0.15);border-color:var(--green);color:var(--green)}
+  .opt-text{flex:1;line-height:1.4}
+
+  /* FEEDBACK */
+  .feedback-msg{padding:14px 18px;border-radius:10px;font-size:0.88rem;margin-bottom:18px;display:none;align-items:center;gap:10px;font-weight:500}
+  .feedback-msg.show{display:flex}
+  .feedback-msg.correct-fb{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);color:#4ADE80}
+  .feedback-msg.wrong-fb{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.25);color:#F87171}
+  .feedback-msg.time-fb{background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);color:#FCD34D}
+
+  /* BUTTONS */
+  .btn-row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .btn{padding:11px 24px;border-radius:9px;border:none;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:600;cursor:pointer;transition:all 0.2s;letter-spacing:0.02em}
+  .btn-gold{background:linear-gradient(135deg,#C9973A,#E8B84B);color:#000}
+  .btn-gold:hover{opacity:0.9;transform:translateY(-1px)}
+  .btn-outline{background:none;border:1.5px solid var(--border);color:var(--muted)}
+  .btn-outline:hover{border-color:var(--muted);color:var(--text)}
+  .btn:disabled{opacity:0.4;cursor:not-allowed;transform:none}
+
+  /* QUESTION PALETTE */
+  .q-palette-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin-bottom:24px}
+  .q-palette-title{font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:12px}
+  .q-palette{display:flex;flex-wrap:wrap;gap:6px}
+  .q-dot{width:28px;height:28px;border-radius:6px;font-size:0.7rem;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--muted);transition:all 0.15s;font-family:'DM Sans',sans-serif}
+  .q-dot:hover{border-color:var(--gold-dim)}
+  .q-dot.answered-correct{background:rgba(34,197,94,0.2);border-color:rgba(34,197,94,0.4);color:var(--green)}
+  .q-dot.answered-wrong{background:rgba(239,68,68,0.2);border-color:rgba(239,68,68,0.4);color:var(--red)}
+  .q-dot.current{border-color:var(--gold);background:rgba(201,151,58,0.15);color:var(--gold)}
+  .q-dot.skipped{background:rgba(245,158,11,0.15);border-color:rgba(245,158,11,0.4);color:#FCD34D}
+
+  /* RESULTS */
+  #results{padding:40px 20px 60px}
+  .results-inner{max-width:700px;margin:0 auto}
+  .results-header{text-align:center;margin-bottom:40px}
+  .results-header h2{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;margin-bottom:8px}
+  .score-ring-wrap{margin:30px auto;width:160px;height:160px;position:relative;display:flex;align-items:center;justify-content:center}
+  .score-ring-wrap svg{position:absolute;inset:0;transform:rotate(-90deg)}
+  .score-ring-wrap circle{transition:stroke-dashoffset 1.2s ease}
+  .score-ring-inner{text-align:center;z-index:1}
+  .score-pct{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700;line-height:1}
+  .score-sub{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em}
+  .score-grade{font-size:1.1rem;font-weight:600;margin-top:6px}
+
+  .results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:30px}
+  .res-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 16px;text-align:center}
+  .res-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;line-height:1;margin-bottom:4px}
+  .res-lbl{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em}
+  .res-num.green{color:var(--green)}
+  .res-num.red{color:var(--red)}
+  .res-num.gold{color:var(--gold)}
+
+  .res-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+  .res-actions .btn{flex:1;min-width:120px;text-align:center}
+
+  /* REVIEW */
+  #review{padding:30px 20px 60px}
+  .review-inner{max-width:760px;margin:0 auto}
+  .review-header{display:flex;align-items:center;gap:16px;margin-bottom:30px}
+  .review-header h2{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700}
+  .review-filter{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+  .filter-btn{padding:6px 16px;border-radius:20px;border:1px solid var(--border);background:none;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:500;cursor:pointer;transition:all 0.18s}
+  .filter-btn.active{border-color:var(--gold);color:var(--gold);background:rgba(201,151,58,0.1)}
+  .review-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px 22px 18px;margin-bottom:14px}
+  .review-q-num{font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .ri-badge{padding:2px 8px;border-radius:10px;font-size:0.65rem}
+  .ri-correct{background:rgba(34,197,94,0.15);color:var(--green);border:1px solid rgba(34,197,94,0.3)}
+  .ri-wrong{background:rgba(239,68,68,0.15);color:var(--red);border:1px solid rgba(239,68,68,0.3)}
+  .ri-skipped{background:rgba(245,158,11,0.15);color:#FCD34D;border:1px solid rgba(245,158,11,0.3)}
+  .review-q-text{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;line-height:1.5;margin-bottom:14px}
+  .review-opts{display:grid;gap:7px}
+  .review-opt{padding:10px 14px;border-radius:8px;font-size:0.84rem;display:flex;align-items:center;gap:10px;border:1px solid transparent;background:rgba(255,255,255,0.03)}
+  .review-opt.r-correct{background:rgba(34,197,94,0.08);border-color:rgba(34,197,94,0.25);color:#4ADE80}
+  .review-opt.r-wrong{background:rgba(239,68,68,0.08);border-color:rgba(239,68,68,0.25);color:#F87171}
+  .review-opt .r-lbl{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:700;flex-shrink:0}
+
+  /* ANIMATIONS */
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes slideIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.6}}
+  @keyframes popIn{0%{transform:scale(0.9)}70%{transform:scale(1.03)}100%{transform:scale(1)}}
+  .fade-in{animation:fadeIn 0.35s ease forwards}
+  .slide-in{animation:slideIn 0.3s ease forwards}
+  .pop-in{animation:popIn 0.3s ease forwards}
+
+  /* RESPONSIVE */
+  @media(max-width:600px){
+    .quiz-stats{gap:10px}
+    .stat-val{font-size:1rem}
+    .q-text{font-size:1.15rem}
+    .q-card{padding:20px 18px 18px}
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar{width:6px}
+  ::-webkit-scrollbar-track{background:var(--bg)}
+  ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ HOME ═══════════════════ -->
+<div id="home" class="screen active">
+  <div class="home-header">
+    <div class="badge">Exam Prep 2024</div>
+    <h1>Indian <span>Polity</span> Quiz</h1>
+    <p>4 comprehensive sets · 260+ MCQs · Timed practice · Unlimited retakes</p>
+  </div>
+
+  <div class="settings-bar">
+    <span class="settings-label">Settings:</span>
+    <div class="toggle-group">
+      <div class="toggle" id="shuffleToggle" onclick="toggleSetting('shuffle')"></div>
+      <span>Shuffle Questions</span>
+    </div>
+    <div class="toggle-group">
+      <div class="toggle on" id="timerToggle" onclick="toggleSetting('timer')"></div>
+      <span>Timer (30s/Q)</span>
+    </div>
+    <div class="toggle-group">
+      <div class="toggle" id="paletteToggle" onclick="toggleSetting('palette')"></div>
+      <span>Question Palette</span>
+    </div>
+  </div>
+
+  <div class="sets-grid" id="setsGrid"></div>
+</div>
+
+<!-- ═══════════════════ QUIZ ═══════════════════ -->
+<div id="quiz" class="screen">
+  <div class="quiz-top">
+    <div class="quiz-top-inner">
+      <button class="back-btn" onclick="confirmExit()">← Exit</button>
+      <div class="quiz-info">
+        <div class="quiz-set-name" id="quizSetName"></div>
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progressFill"></div></div>
+      </div>
+      <div class="quiz-stats">
+        <div class="stat-item">
+          <div class="stat-val" id="statQNum">1/60</div>
+          <div class="stat-lbl">Question</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" id="statScore" style="color:var(--gold)">0</div>
+          <div class="stat-lbl">Score</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" id="statTime">00:00</div>
+          <div class="stat-lbl">Time</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz-body">
+    <div id="qPaletteSection" style="display:none">
+      <div class="q-palette-wrap">
+        <div class="q-palette-title">Question Palette</div>
+        <div class="q-palette" id="qPalette"></div>
+      </div>
+    </div>
+
+    <div class="q-counter">Question <span id="qNum">1</span> of <span id="qTotal">60</span></div>
+
+    <div class="timer-wrap" id="timerSection">
+      <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
+      <div class="timer-text"><span id="timerCountdown">30</span>s remaining</div>
+    </div>
+
+    <div class="q-card fade-in" id="qCard">
+      <div class="q-text" id="qText"></div>
+    </div>
+
+    <div class="options" id="optsList"></div>
+    <div class="feedback-msg" id="feedbackMsg"></div>
+
+    <div class="btn-row">
+      <button class="btn btn-outline" id="skipBtn" onclick="skipQuestion()">Skip →</button>
+      <button class="btn btn-gold" id="nextBtn" onclick="nextQuestion()" disabled>Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ RESULTS ═══════════════════ -->
+<div id="results" class="screen">
+  <div class="results-inner">
+    <div class="results-header">
+      <p class="badge" id="resSetName"></p>
+      <h2 id="resTitle">Quiz Complete!</h2>
+      <div class="score-ring-wrap">
+        <svg width="160" height="160" viewBox="0 0 160 160">
+          <circle cx="80" cy="80" r="68" fill="none" stroke="var(--border)" stroke-width="10"/>
+          <circle cx="80" cy="80" r="68" fill="none" stroke="var(--gold)" stroke-width="10"
+            stroke-linecap="round" id="scoreCircle"
+            stroke-dasharray="427.26" stroke-dashoffset="427.26"/>
+        </svg>
+        <div class="score-ring-inner">
+          <div class="score-pct" id="scorePct">0%</div>
+          <div class="score-sub">Score</div>
+          <div class="score-grade" id="scoreGrade"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-grid">
+      <div class="res-card"><div class="res-num green" id="resCorrect">0</div><div class="res-lbl">Correct</div></div>
+      <div class="res-card"><div class="res-num red" id="resWrong">0</div><div class="res-lbl">Wrong</div></div>
+      <div class="res-card"><div class="res-num" id="resSkipped" style="color:#FCD34D">0</div><div class="res-lbl">Skipped</div></div>
+      <div class="res-card"><div class="res-num gold" id="resTime">0:00</div><div class="res-lbl">Total Time</div></div>
+      <div class="res-card"><div class="res-num" id="resAccuracy" style="color:var(--blue)">0%</div><div class="res-lbl">Accuracy</div></div>
+      <div class="res-card"><div class="res-num" id="resBest" style="color:var(--gold)">—</div><div class="res-lbl">Best Score</div></div>
+    </div>
+
+    <div class="res-actions">
+      <button class="btn btn-gold" onclick="retakeQuiz()">↺ Retake</button>
+      <button class="btn btn-outline" onclick="showReview()">📋 Review Answers</button>
+      <button class="btn btn-outline" onclick="goHome()">⌂ Home</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ REVIEW ═══════════════════ -->
+<div id="review" class="screen">
+  <div class="review-inner">
+    <div class="review-header">
+      <button class="back-btn" onclick="showResults()">← Back</button>
+      <h2>Answer Review</h2>
+    </div>
+    <div class="review-filter">
+      <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+      <button class="filter-btn" onclick="setFilter('correct',this)">✓ Correct</button>
+      <button class="filter-btn" onclick="setFilter('wrong',this)">✗ Wrong</button>
+      <button class="filter-btn" onclick="setFilter('skipped',this)">⟳ Skipped</button>
+    </div>
+    <div id="reviewList"></div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+//  QUIZ DATA
+// ══════════════════════════════════════════════
+const SETS = [
+  {
+    id:0, name:"CO-1: Constitutional History", icon:"📜",
+    desc:"Regulating Act to Independence — key acts & reforms",
+    color:"#C9973A",
+    questions:[
+      {q:"In which of the following Acts was the provision made for the establishment of the Supreme Court at Calcutta?",opts:["Regulating Act, 1773","Pitt's India Act, 1784","Charter Act, 1813","Charter Act, 1833"],ans:0},
+      {q:"By which one of the following Acts was the Federal Court in India created?",opts:["Indian Council Act, 1861","Government of India Act, 1909","Government of India Act, 1919","Government of India Act, 1935"],ans:3},
+      {q:"Which Act of British Parliament abolished the East India Company monopoly over trade in India?",opts:["Regulating Act","Pitt's India Act","Charter Act of 1813","None of the above"],ans:2},
+      {q:"By which of the following Act did the Legislative Council of India receive the power to discuss the budget?",opts:["Indian Council Act, 1861","Indian Council Act, 1892","Indian Council Act, 1909","Indian Council Act, 1919"],ans:1},
+      {q:"The Federal Court of India was established in which of the following years?",opts:["1935","1937","1946","1947"],ans:1},
+      {q:"In the context of Indian history, the principle of 'Dyarchy (diarchy)' refers to",opts:["Division of the central legislature into two houses","Introduction of double government i.e., Central and State Governments","Having two sets of rulers; one in London and another in Delhi","Division of the subjects delegated to the provinces into two categories"],ans:3},
+      {q:"Under which of the following Acts was Dyarchy introduced at the Central level?",opts:["Act of 1909","Government of India Act, 1919","Government of India Act, 1935","Indian Independence Act, 1947"],ans:2},
+      {q:"The Act of 1909 was associated with",opts:["Introduction of separate electorate","Decentralization","Dyarchy","Legislative Councils"],ans:0},
+      {q:"Which of the following Acts introduced the 'Principle of Constitutional Autocracy'?",opts:["The Indian Councils Act of 1909","The Government of India Act of 1919","The Government of India Act of 1935","The Indian Independence Act of 1947"],ans:2},
+      {q:"The Indian Legislature was made bi-cameral for the first time by",opts:["Indian Council Act of 1892","Indian Council Act of 1909","The Government of India Act of 1919","The Government of India Act of 1935"],ans:2},
+      {q:"The power of the President to issue an ordinance is a relic of",opts:["G.O.I. Act, 1919","G.O.I. Act, 1935","G.O.I. Act, 1909","Indian Independence Act, 1947"],ans:1},
+      {q:"Which Act for the first time made it possible for Indians to take some share in the administration of their country?",opts:["Charter Act, 1833","Charter Act, 1853","Government of India Act, 1858","Indian Councils Act, 1861"],ans:0},
+      {q:"The distribution of power between Centre and States as in the Constitution of India is based on which of the following plans?",opts:["Morely-Minto Reform, 1909","Montagu-Chelmsford Reform, 1919","Government of India Act, 1935","Indian Independence Act, 1947"],ans:2},
+      {q:"A 'Federal System' and 'diarchy' at the 'Centre' was introduced in India by",opts:["The Act of 1909","The Act of 1919","The Act of 1935","None of the above"],ans:2},
+      {q:"The provision for the establishment of All India Federation was included in the",opts:["Government of India Act, 1935","August Offer, 1940","Government of India Act, 1919","Cabinet Mission Proposal, 1946"],ans:0},
+      {q:"In the Federation established under the Act of 1935, residuary powers were given to the",opts:["Federal Legislature","Provincial Legislature","Governor-General","Provincial Governor"],ans:2},
+      {q:"Which one of the following is NOT an important and permanent constituent in the Constitutional History of India as adopted in the Government of India Act, 1935?",opts:["A written Constitution for the country","Elected representation responsible to the Legislature","Envisaging a scheme of Federation","Nomination of official members to the Legislature"],ans:0},
+      {q:"One amongst the following was NOT a salient feature of the Government of India Act, 1935:",opts:["The Act provided for an All India Federation","Residuary subjects were allocated to provincial Legislatures","It marked the beginning of the Provincial Autonomy","It abolished Diarchy at the Provincial level and introduced it at the Centre"],ans:1},
+      {q:"Why is the Government of India Act, 1935 important?",opts:["It is the main source of the Constitution of India","It gave Independence to India","It envisages partition of India","It abolished the Native States"],ans:0},
+      {q:"Which one of the following Acts led to the separation of Burma from India?",opts:["The Indian Councils Act, 1909","Government of India Act, 1919","Government of India Act, 1935","Indian Independence Act, 1947"],ans:2},
+      {q:"The proposal for framing of the Constitution of India by an elected Constituent Assembly was made by",opts:["Simon Commission","Government of India Act, 1935","Cripps Mission","British Cabinet Delegation"],ans:2},
+      {q:"The objective of the Ilbert Bill in reference to colonial rule in India was",opts:["To bring Indians and Europeans at equal status as far as the penal jurisdiction of courts was concerned","To put a strict restriction on local press because they were considered anti to colonial rulers","To conduct Administrative Service Exams in India to encourage Indians","To amend the Arms Act for weapon permit to Indians"],ans:0},
+      {q:"As per Cabinet Mission plan, one representative in the Constituent Assembly was in ratio to which population?",opts:["8 lakh","10 lakh","12 lakh","15 lakh"],ans:1},
+      {q:"Who among the following persons was NOT a member of the Cabinet Mission?",opts:["William Wood","Pethick Lawrence","Stafford Cripps","A.B. Alexander"],ans:0},
+      {q:"Indian Constituent Assembly was established under",opts:["Government of India Act, 1935","Cripps Mission, 1942","Cabinet Mission, 1946","Indian Independence Act, 1947"],ans:2},
+      {q:"In the Interim Government formed in 1946, the Vice-President of the Executive Council was",opts:["Jawaharlal Nehru","Dr S Radhakrishnan","C Rajagopalachari","Dr Rajendra Prasad"],ans:0},
+      {q:"Who of the following was NOT a member of the Interim National Government formed in August 1946?",opts:["C Rajagopalachari","Dr Rajendra Prasad","Dr S Radhakrishnan","Jagjivan Ram"],ans:2},
+      {q:"Who first gave the idea of a Constituent Assembly for the formation of the Constitution for India?",opts:["Swaraj Party in 1934","Congress Party in 1936","Muslim League in 1942","All Parties conference in 1946"],ans:0},
+      {q:"Which one among the following is an INCORRECT statement about the Constituent Assembly?",opts:["It worked with the help of a large number of committees","Minority communities like Christians, Anglo-Indians and Parsis were adequately represented","It was elected on the basis of universal adult franchise","Its electoral process was based on the sixth schedule of the Act of 1935 which allowed for a restricted franchise"],ans:2},
+      {q:"Members of the Constituent Assembly who drafted the Constitution of India were",opts:["Nominated by British Parliament","Nominated by Governor-General","Elected by legislative assemblies of various provinces","Elected by Indian National Congress and Muslim League"],ans:2},
+      {q:"Who was the first elected Chairman of the Constituent Assembly?",opts:["Dr B R Ambedkar","Dr Sachchidanand Sinha","Dr Rajendra Prasad","Dr S Radhakrishnan"],ans:2},
+      {q:"Who chaired the first meeting of the Constituent Assembly?",opts:["Dr Rajendra Prasad","Dr Bhimrao Ambedkar","Dr Sachchidanand Sinha","Maulana Abul Kalam Azad"],ans:2},
+      {q:"The Constituent Assembly of India was established on",opts:["10 June, 1946","9 December, 1946","26 November, 1949","26 December, 1949"],ans:1},
+      {q:"The resolution for giving a Constitution to India was adopted by the Constituent Assembly on",opts:["22 January, 1946","22 January, 1947","20 February, 1947","26 July, 1946"],ans:1},
+      {q:"Who presented the Objectives Resolution in the Constituent Assembly?",opts:["Dr B R Ambedkar","Pt Jawaharlal Nehru","Dr Rajendra Prasad","Dr C D Deshmukh"],ans:1},
+      {q:"How many sessions of the Indian Constituent Assembly were conducted for the formulation of the Indian Constitution?",opts:["7","9","12","15"],ans:2},
+      {q:"How much time did the Constituent Assembly take to frame the Constitution of India?",opts:["2 years, 11 months, 18 days","2 years, 7 months, 23 days","3 years, 4 months, 14 days","3 years, 11 months, 5 days"],ans:0},
+      {q:"Who among the following was the Chairman of the Union Constitution Committee of the Constituent Assembly?",opts:["B R Ambedkar","J B Kripalani","Jawaharlal Nehru","Alladi Krishnaswami Iyer"],ans:2},
+      {q:"Who was the Chairman of the Provincial Constitution Committee of the Constituent Assembly?",opts:["Dr B R Ambedkar","Pt Jawaharlal Nehru","Dr Rajendra Prasad","Sardar Patel"],ans:3},
+      {q:"Who was the Chairman of the Drafting Committee of the Indian Constitution?",opts:["Dr Bhimrao Ambedkar","Dr Rajendra Prasad","Sachchidanand Sinha","C Rajagopalachari"],ans:0},
+      {q:"Who was the Chairman of the Advisory Committee on Fundamental Rights and Minorities constituted by the Constituent Assembly?",opts:["Pandit Nehru","Sardar Patel","B N Rao","Ambedkar"],ans:1},
+      {q:"The Drafting Committee of the Constituent Assembly under Dr B R Ambedkar had how many other members?",opts:["7","6","5","4"],ans:1},
+      {q:"Who amongst the following was NOT a member of the Drafting Committee of the Constitution?",opts:["Mohammad Sadullah","K M Munshi","K Iyer","Jawaharlal Nehru"],ans:3},
+      {q:"The Constituent Assembly set up a Drafting Committee under the Chairmanship of Dr B R Ambedkar on",opts:["13th December, 1946","22nd January, 1947","3rd June, 1947","29th August, 1947"],ans:3},
+      {q:"Who was the Constitutional Advisor at the time of the formation of the Constitution?",opts:["Dr B R Ambedkar","Dr Rajendra Prasad","B N Rao","K M Munshi"],ans:2},
+      {q:"The first draft of the Constitution was prepared by",opts:["B R Ambedkar","B N Rao","K Santhanam","K M Munshi"],ans:1},
+      {q:"When did the Constituent Assembly adopt the National Flag?",opts:["22 July, 1947","23 July, 1947","25 July, 1947","15 August, 1947"],ans:0},
+      {q:"Who was the Chairman of the National Flag Committee?",opts:["C Rajagopalachari","Dr Rajendra Prasad","J B Kripalani","Ambedkar"],ans:1},
+      {q:"When was the third reading of the Indian Constituent Assembly started?",opts:["17th November, 1949","14th November, 1948","25th November, 1948","25th November, 1949"],ans:0},
+      {q:"The Constitution of India was completed on",opts:["January 26, 1950","November 26, 1949","February 11, 1948","None of the above is correct"],ans:1},
+      {q:"The Constitution of India came into force on",opts:["26 January, 1950","23 January, 1950","15 August, 1947","26 December, 1949"],ans:0},
+      {q:"January 26 was selected as the date for the inauguration of the Constitution because",opts:["The Congress had observed it as the Independence Day in 1930","On that day the Quit India Movement was started in 1942","It was considered to be an auspicious day","None of the above"],ans:0},
+      {q:"The Indian Constitution was adopted by",opts:["Constituent Assembly","British Parliament","Governor-General","Indian Parliament"],ans:0},
+      {q:"Constitution Day of India is celebrated on",opts:["26th October","26th November","26th January","15th August"],ans:1},
+      {q:"Ambedkar was elected to the Constituent Assembly from",opts:["West Bengal","Bombay Presidency","Middle India","Punjab"],ans:1},
+      {q:"What were the years of birth and death of Dr B R Ambedkar?",opts:["1886–1951","1891–1956","1877–1961","1889–1961"],ans:1},
+      {q:"The state emblem was adopted by the Government of India on",opts:["15th August, 1948","2nd October, 1947","26th January, 1948","26th January, 1950"],ans:3},
+      {q:"Deferment of Adult Franchise for fifteen years was advocated in the Constituent Assembly by",opts:["Rajendra Prasad","Jawaharlal Nehru","Maulana Azad","Bhimrao Ambedkar"],ans:2},
+      {q:"Who amongst the following advised that the Indian National Congress should be disbanded as a political party after the independence of India?",opts:["Rajagopalachari","Jai Prakash Narayan","Acharya Kripalani","Mahatma Gandhi"],ans:3},
+      {q:"\"In their nationalist reaction, the Founding Fathers of Indian Constitution tended to minimize the importance of minority interests and emotions.\" This view is credited to",opts:["Morris Jones","Hardgrave Junior","Alexandrovitz","Ivor Jennings"],ans:3}
+    ]
+  },
+  {
+    id:1, name:"CO-2: Union & State Executive", icon:"🏛",
+    desc:"President, PM, Governor & Council of Ministers",
+    color:"#3B82F6",
+    questions:[
+      {q:"The President of India is the",opts:["Head of the Union Executive","Head of the Parliament","Head of the Judiciary","Head of the Legislature"],ans:0},
+      {q:"The President of India can hold office for a term of",opts:["4 years","5 years","6 years","7 years"],ans:1},
+      {q:"Who administers the oath of office to the President?",opts:["Speaker of Lok Sabha","Chief Justice of India","Prime Minister","Vice President"],ans:1},
+      {q:"The impeachment procedure of the President is mentioned in",opts:["Article 356","Article 61","Article 72","Article 75"],ans:1},
+      {q:"The minimum age required to be elected as President of India is",opts:["30 years","25 years","35 years","40 years"],ans:2},
+      {q:"The election of the President is done through",opts:["Direct popular vote","Single Transferable Vote system","First-past-the-post system","Simple majority"],ans:1},
+      {q:"The President of India exercises his powers with the aid and advice of",opts:["Parliament","Prime Minister","Council of Ministers","Speaker"],ans:2},
+      {q:"The emergency powers of the President are provided in",opts:["Part XVIII","Part XIX","Part X","Part XII"],ans:0},
+      {q:"The President can dissolve Lok Sabha on the advice of",opts:["Chief Justice","Prime Minister","Speaker of Lok Sabha","Vice President"],ans:1},
+      {q:"The real executor of policies and administration in India is",opts:["President","Prime Minister","Governor","Chief Justice"],ans:1},
+      {q:"The Council of Ministers remains in office till they enjoy the confidence of",opts:["President","Rajya Sabha","Lok Sabha","Governor"],ans:2},
+      {q:"Maximum size of the Council of Ministers is fixed at",opts:["10% of Lok Sabha strength","12% of Lok Sabha strength","15% of Lok Sabha strength","20% of Lok Sabha strength"],ans:2},
+      {q:"The concept of 'collective responsibility' means",opts:["Ministers are responsible only to the President","Ministers are responsible only to the Prime Minister","All ministers are responsible to Lok Sabha for decisions","Ministers are responsible to Supreme Court"],ans:2},
+      {q:"The Prime Minister is described as the",opts:["Real head of the State","Real head of the Government","Nominal head of the State","Speaker of the House"],ans:1},
+      {q:"If the Prime Minister resigns, the entire Council of Ministers",opts:["Stays in office","Is automatically dissolved","Is removed by the President","Continues under Deputy PM"],ans:1},
+      {q:"The Vice President of India is elected by",opts:["State Legislative Assemblies","Only Lok Sabha","Both Houses of Parliament","Direct People's Vote"],ans:2},
+      {q:"The Vice President is ex-officio Chairman of",opts:["Lok Sabha","Rajya Sabha","State Assemblies","Cabinet"],ans:1},
+      {q:"The first woman President of India was",opts:["Sarojini Naidu","Indira Gandhi","Pratibha Patil","Sonia Gandhi"],ans:2},
+      {q:"Article 74 of the Indian Constitution deals with",opts:["Parliament","Union Judiciary","Council of Ministers and President","State Executive"],ans:2},
+      {q:"The Governor of a State is appointed by",opts:["Chief Minister","President","Prime Minister","Chief Justice"],ans:1},
+      {q:"The Governor holds office for",opts:["4 years","5 years","6 years","7 years"],ans:1},
+      {q:"The Governor must be a citizen of India and must have attained age of",opts:["25 years","30 years","35 years","40 years"],ans:2},
+      {q:"The Governor takes the oath of office before",opts:["President","Chief Minister","Chief Justice of High Court","Prime Minister"],ans:2},
+      {q:"The Governor is the constitutional head of the",opts:["State Government","Central Government","Parliament","Supreme Court"],ans:0},
+      {q:"The Chief Minister is appointed by the",opts:["President","Governor","Speaker","Prime Minister"],ans:1},
+      {q:"The Council of Ministers in a State is responsible to the",opts:["Governor","State Legislative Assembly","Parliament","State High Court"],ans:1},
+      {q:"The Chief Minister is the",opts:["Nominal Head of State Government","Real Head of State Government","Judicial Head of State Government","Ceremonial Head of State Government"],ans:1},
+      {q:"The Governor can send a report to the President under Article",opts:["370","143","356","361"],ans:2},
+      {q:"The Governor can nominate one member of the Anglo-Indian community to the",opts:["Lok Sabha","Rajya Sabha","State Legislative Assembly","State Legislative Council"],ans:2},
+      {q:"The Governor can reserve certain bills for consideration of",opts:["Chief Minister","President of India","Supreme Court","Rajya Sabha"],ans:1},
+      {q:"The maximum tenure of State Legislative Assembly is",opts:["6 years","5 years","4 years","Depends on Governor"],ans:1},
+      {q:"If the Council of Ministers loses majority in the State Assembly, the Chief Minister is expected to",opts:["Resign","Continue","Wait for Governor's decision","Move to Parliament"],ans:0},
+      {q:"The Chief Minister is the link between",opts:["Governor and Council of Ministers","President and Parliament","Union Parliament and State Judiciary","High Court and Supreme Court"],ans:0},
+      {q:"The Governor sends the resignation of Chief Minister to",opts:["President","Supreme Court","Prime Minister","State Assembly"],ans:0},
+      {q:"The position of Governor is similar to that of the",opts:["President at Union level","Prime Minister at Union level","Speaker at Union level","Chief Justice at Union level"],ans:0},
+      {q:"The President of India can declare emergency in a state only on the recommendation of",opts:["Supreme Court","Prime Minister","Governor","Cabinet"],ans:2},
+      {q:"The Chief Justice of High Court administers the oath to the",opts:["Governor","Chief Minister","President","Speaker"],ans:0},
+      {q:"The Governor has the power to appoint which of the following?",opts:["Advocate General of the State","Judges of Supreme Court","Judges of High Court","Prime Minister"],ans:0},
+      {q:"The Chief Minister decides the portfolio distribution of Ministers in the State, but approval is given by",opts:["Parliament","Governor","State Assembly","President"],ans:1},
+      {q:"Which Article provides that the Council of Ministers with the Chief Minister shall aid and advise the Governor?",opts:["Article 153","Article 164","Article 163","Article 174"],ans:2},
+      {q:"The Council of Ministers at the State level is headed by the",opts:["Governor","Chief Minister","Speaker","Advocate General"],ans:1},
+      {q:"The Governor of a State can dissolve the Legislative Assembly on the advice of the",opts:["Chief Minister","State High Court","President","Speaker"],ans:0},
+      {q:"The Chief Minister appoints the",opts:["Governor","Advocate General","Ministers of the Council","Speaker"],ans:2},
+      {q:"Which body advises the Governor in the exercise of their functions?",opts:["Chief Minister alone","Council of Ministers with Chief Minister","Prime Minister","Supreme Court"],ans:1},
+      {q:"The Governor can grant pardons in cases involving",opts:["Death sentence or life imprisonment","Civil disputes","Election disputes","Financial matters"],ans:0},
+      {q:"The tenure of the Governor is",opts:["Fixed and cannot be altered","At the pleasure of the President","Determined by the Chief Minister","Decided by Parliament"],ans:1},
+      {q:"The Leader of the Opposition in Lok Sabha is appointed through",opts:["Presidential nomination","Election from opposition parties","Majority support","Prime Minister's recommendation"],ans:1},
+      {q:"The President's Address to Parliament is delivered",opts:["Annually at the beginning of the first session","Every month","At the end of each session","Only during emergencies"],ans:0},
+      {q:"The Cabinet Secretariat in India is headed by",opts:["President","Prime Minister","Cabinet Secretary","Home Minister"],ans:2},
+      {q:"The Prime Minister's role among the Council of Ministers is described as",opts:["First among equals","Most influential but not head","Similar to Governor","Chief Justice's role"],ans:0},
+      {q:"Who takes the final decision in the appointment of the Prime Minister?",opts:["President","Lok Sabha","Supreme Court","Rajya Sabha"],ans:0},
+      {q:"The State Governor can withhold assent to a bill and return it for reconsideration except in case of",opts:["Money bills","Ordinary bills","Private member bills","Resolution bills"],ans:0},
+      {q:"The power to summon and prorogue the State Legislature rests with the",opts:["Chief Minister","Governor","President","Speaker"],ans:1},
+      {q:"In the absence of a clear majority in Lok Sabha, the President can appoint the Prime Minister who",opts:["Is the leader of the largest party or coalition","Has the most personal wealth","Is recommended by the Supreme Court","Is chosen by Rajya Sabha"],ans:0},
+      {q:"The Governor can impose President's Rule in a State",opts:["Only after failure of constitutional machinery in the State","Whenever the Governor wishes","When the Chief Minister resigns","When the State Assembly is dissolved"],ans:0},
+      {q:"The Prime Minister is a member of which house of Parliament?",opts:["Lok Sabha or Rajya Sabha","Only Lok Sabha","Only Rajya Sabha","None of the above"],ans:0},
+      {q:"Who decides the number of Ministers in the Union Council?",opts:["President","Prime Minister","Chief Justice","Parliament"],ans:1},
+      {q:"The Chief Minister can be removed by",opts:["Vote of no confidence in the State Assembly","Governor's order alone","Supreme Court decision","Prime Minister's order"],ans:0},
+      {q:"Which Article provides for the appointment of the Prime Minister?",opts:["Article 74","Article 75","Article 76","Article 77"],ans:1},
+      {q:"Who appoints the Deputy Prime Minister in India?",opts:["President","Prime Minister","Governor","Parliament"],ans:1},
+      {q:"When the office of President becomes vacant, the duties are performed by",opts:["Chief Justice of India","Vice-President","Prime Minister","Speaker of Lok Sabha"],ans:1},
+      {q:"The President summons the Parliament based on the advice of the",opts:["Prime Minister","Speaker","Chief Justice","Cabinet Secretary"],ans:0},
+      {q:"The Prime Minister is part of which branch of government?",opts:["Executive","Legislature","Judiciary","None of the above"],ans:0},
+      {q:"The Governor can dissolve the State Assembly if",opts:["It loses confidence of majority","Forty members resign","Budget is not passed","Governor wishes so"],ans:0},
+      {q:"A money bill at the State level can be introduced only in",opts:["Legislative Assembly","Legislative Council","Both Houses","Governor's office"],ans:0},
+      {q:"The Cabinet policy decisions are formally approved by the",opts:["President","Prime Minister","Cabinet","Speaker"],ans:2},
+      {q:"The Council of Ministers can be removed by",opts:["A no-confidence motion in Lok Sabha or State Assembly","President's order alone","Supreme Court judgment alone","Prime Minister's decision alone"],ans:0}
+    ]
+  },
+  {
+    id:2, name:"CO-3: DPSP & Fundamental Duties", icon:"⚖️",
+    desc:"Directive Principles, Fundamental Duties & Presidential Election",
+    color:"#10B981",
+    questions:[
+      {q:"The concept of Welfare State is included in the Constitution of India in the",opts:["Directive Principles of State Policy","Fourth Schedule of the Constitution","Fundamental Rights","Preamble of the Constitution"],ans:0},
+      {q:"The idea of India as a Welfare State is found in",opts:["Part 1","Fundamental Duties","Directive Principles of State Policy","Part 2"],ans:2},
+      {q:"The purpose of the inclusion of Directive Principles of State Policy in the Indian Constitution is to establish",opts:["Political Democracy","Social Democracy","Gandhian Democracy","Social and Economic Democracy"],ans:3},
+      {q:"Which one of the following is NOT the objective of the Directive Principles of State Policy?",opts:["To establish a welfare State","To ensure socio-economic Justice","To establish a Religious State","To establish a Secular State"],ans:2},
+      {q:"The Indian Constitution borrowed the Directive Principles of the State Policy from the Constitution of",opts:["United Kingdom","United States of America","Ireland","Japan"],ans:2},
+      {q:"Directive Principles of State Policy are",opts:["Justiciable","Non-justiciable","Fundamental Rights","None of the above"],ans:1},
+      {q:"According to the Constitution of India, which of the following are fundamental to the governance of the country?",opts:["Fundamental Rights","Fundamental Duties","Directive Principles of State Policy","Fundamental Rights and Fundamental Duties"],ans:2},
+      {q:"'Equal Pay for Equal Work' has been ensured in the Indian Constitution as one of the",opts:["Fundamental Rights","Directive Principles of State Policy","Fundamental Duties","Economic Rights"],ans:1},
+      {q:"Which of the following is NOT a Fundamental Right?",opts:["Right Against Exploitation","Equal Pay for Equal Work","Equality Before Law","Right to Freedom of Religion"],ans:1},
+      {q:"Which one of the following is included in the Directive Principles of State Policy?",opts:["Protection in respect of conviction for offences","Protection of life and personal liberty","Protection of interest of minorities","Equal pay for equal work for both men and women"],ans:3},
+      {q:"Panchayati Raj System in India is laid down under",opts:["Fundamental Rights","Fundamental Duties","Directive Principles of State Policy","Election Commission Act"],ans:2},
+      {q:"Which one of the following Articles directs State Government to organize Village Panchayats?",opts:["Article 32","Article 40","Article 48","Article 51"],ans:1},
+      {q:"Under the Constitution of India, organization of village panchayat is a",opts:["Fundamental Right","Fundamental Duty","Directive Principle","None of the above"],ans:2},
+      {q:"Which one of the following Articles of the Directive Principles of State Policy deals with the promotion of international peace and security?",opts:["51","48A","43A","41"],ans:0},
+      {q:"In the Constitution of India, Promotion of International Peace and Security is included in the",opts:["Preamble to the Constitution","Directive Principles of State Policy","Fundamental Duties","Ninth Schedule"],ans:1},
+      {q:"Which Article of the Indian Constitution is related to Indian Foreign Policy?",opts:["Article 380","Article 312","Article 45","Article 51"],ans:3},
+      {q:"Which Article of the Constitution of India has the provision of participation of workers in management of industry?",opts:["Article 43","Article 43A","Article 45","Article 47"],ans:1},
+      {q:"Which principle among the following was added to the Directive Principles of State Policy by the 42nd Amendment to the Constitution?",opts:["Equal pay for equal work for both men and women","Participation of workers in the management of industries","Right to work, education and public assistance","Securing living wage and human condition of work to workers"],ans:1},
+      {q:"Which of the following was NOT added to the Directive Principles by the 42nd Amendment of the Constitution?",opts:["Protection of Children and youth from exploitation","Equal justice and free legal aid","Uniform civil code","Participation of workers in the management of industries"],ans:2},
+      {q:"Which one of the following is NOT a Directive Principle of State Policy?",opts:["Prohibition of the consumption of Intoxicating Drinks","Cow Protection","Environment Protection","Free Education to children up to the age of fourteen"],ans:3},
+      {q:"How are the Directive Principles of State Policy different from Fundamental Rights?",opts:["Former is for Union Government and later is for State Government","Former is a part of Constitution whereas later is not","Directive Principles are not enforceable whereas Fundamental Rights can be enforced","None of the above"],ans:2},
+      {q:"The 'Directive Principles' are",opts:["Justifiable","Non-justifiable","Rigid","Flexible"],ans:1},
+      {q:"Which one of the following is a Directive Principle of State Policy?",opts:["The State shall endeavor to protect and improve the environment","The State shall not deny equality to any person before the law","The State shall not discriminate against any person on the grounds of religion, race, caste or sex","Untouchability enforcement"],ans:0},
+      {q:"The Constitution is silent in the Directive Principles of State Policy about",opts:["Adult education","Living wages for workers","Free legal aid to the poor","Primary education to children till they complete age of 16"],ans:0},
+      {q:"Which of the following Directive Principles of State Policy was added to the Constitution at a later date?",opts:["Organization of Village Panchayats","Prohibition of Cow Slaughter","Free Legal Aid","Uniform Civil Code"],ans:2},
+      {q:"Which of the following is NOT included in the Directive Principles of State Policy?",opts:["Prohibition of Liquor","Right to Work","Equal Wage for Equal Work","Right to Information"],ans:3},
+      {q:"Which one of the following is a Directive Principle of the State Policy?",opts:["Uniform Civil Code","Freedom of the Press","Freedom of the Religion","Equality Before Law"],ans:0},
+      {q:"Which one of the following is NOT a Directive Principle of State Policy?",opts:["Equal pay for equal work for men and women","Equal right to an adequate means of livelihood","Abolition of Untouchability","Just and humane conditions of work"],ans:2},
+      {q:"\"The Directive Principles of State Policy is a cheque which is paid on Bank's Convenience.\" Who said it?",opts:["B.R. Ambedkar","K.M. Munshi","Dr. Rajendra Prasad","K.T. Shah"],ans:3},
+      {q:"The provisions relating to Fundamental Duties in the Constitution of India were added on the recommendation of",opts:["Balwant Rai Mehta Committee","Iyengar Committee","Swaran Singh Committee","Thakkar Commission"],ans:2},
+      {q:"When were the Fundamental Duties incorporated in the Constitution?",opts:["1976","1979","1975","1978"],ans:0},
+      {q:"The Fundamental Duty to uphold and protect the Sovereignty, Unity and Integrity of India is mentioned at number",opts:["Four","One","Two","Three"],ans:3},
+      {q:"Under which Article of Indian Constitution was the provision for Fundamental Duties made by the 42nd Constitutional Amendment Act?",opts:["Article 50","Article 51A","Article 52","Article 53"],ans:1},
+      {q:"The Fundamental Duties are mentioned in which of the following parts of the Constitution of India?",opts:["Part III","Part IV","Part IVA","Part VI"],ans:2},
+      {q:"By which Constitutional Amendment were ten Fundamental Duties added in the Constitution for Indian citizens?",opts:["24th","38th","44th","42nd"],ans:3},
+      {q:"The 10 commandments added by 42nd Amendment Act in Constitution of India are called",opts:["Fundamental Rights","Fundamental Duties","Panchayati Raj Principles","Directive Principles of State Policy"],ans:1},
+      {q:"The 42nd Amendment Act (1976) incorporated into the Constitution of India a new chapter on",opts:["Administration of Union Territories","Formation of Inter-State Councils","Fundamental Duties","None of the above"],ans:2},
+      {q:"Which of the following statements regarding Fundamental Duties is NOT true?",opts:["They can be enforced by writs","They can be promoted only by constitutional methods","They can be used for interpreting ambiguous statutes","The performance of any particular duty comes within the sphere of constitutional law which court has to decide"],ans:0},
+      {q:"Which one of the following is a Fundamental Duty in India?",opts:["Separation of judiciary from executive","To value and preserve the rich heritage of our composite culture","Free and compulsory education","Abolition of Untouchability"],ans:1},
+      {q:"The Fundamental Duties of a citizen do NOT include duty",opts:["To protect and improve the natural environment","To cherish and follow the noble ideals which inspired our national struggle for freedom","To strive towards abolition of untouchability","To develop scientific temper, humanism and the spirit of enquiry and reform"],ans:2},
+      {q:"Which one of the following is NOT a part of Fundamental Duties under Indian Constitution?",opts:["To defend the country and render national service","To value and preserve the rich heritage of our composite culture","To help in organizing Village Panchayats","To safeguard public property and to abjure violence"],ans:2},
+      {q:"Protection of which one of the following is a Fundamental Duty of an Indian citizen?",opts:["Village Panchayat","National Flag","Scheduled Castes/Scheduled Tribes","Wildlife"],ans:3},
+      {q:"'It shall be the duty of every citizen of India to protect and improve the natural environment.' This statement refers to which Article of the Constitution?",opts:["Article 21","Article 48A","Article 51A","Article 56"],ans:2},
+      {q:"Which one of the following is INCORRECT about Fundamental Duties?",opts:["Fundamental Duties are the part of the Fundamental Rights","Fundamental Duties are not a part of Fundamental Rights","Fundamental Duties are enumerated in Part IVA of the Indian Constitution","Article 51A explains the duties of every citizen of India"],ans:0},
+      {q:"Which one of the following is NOT a Fundamental Duty?",opts:["To respect the National Anthem","To safeguard public property","To protect monuments and places of public importance","To protect and improve the natural environment"],ans:2},
+      {q:"How many Fundamental Duties are there in the Indian Constitution?",opts:["Nine","Eleven","Twelve","Twenty"],ans:1},
+      {q:"Which one of the following is NOT provided in Part IVA (Fundamental Duties) of the Indian Constitution?",opts:["To respect the National Flag","To promote spirit of brotherhood amongst all people of India","To respect our parents and teachers","To preserve the rich heritage of our composite culture"],ans:2},
+      {q:"How is the President elected in India?",opts:["Directly","By Rajya Sabha Members","By Lok Sabha Members","By Indirect Election"],ans:3},
+      {q:"In India, the President is elected by",opts:["Direct Election","Single Transferable Vote System","Proportional Vote System","Open Ballot System"],ans:1},
+      {q:"Who among the following are NOT included in the Electoral College for the election of the President of India?",opts:["Elected members of the House of the People","Elected members of the Council of States","Elected member of the Legislative Assemblies of the States","Elected members of the Legislative Councils of the States"],ans:3},
+      {q:"The President of India is elected by",opts:["Only the members of Rajya Sabha","Only the members of Lok Sabha","Only by the Members of State Legislative Assemblies and Lok Sabha","The Elected Members of Rajya Sabha, Lok Sabha and State Legislative Assemblies"],ans:3},
+      {q:"Which one of the following is NOT correct regarding Presidential election?",opts:["Election of the successor must be held before the expiry of the term of the incumbent President","The President shall hold office for a term of five years from the date on which he enters upon his office","On the expiration of his term, he continues to hold office until his successor enters upon his office","President's election may be postponed on the ground that the electoral college is incomplete"],ans:3},
+      {q:"Minimum number of electors needed to be proposer of the presidential candidate is",opts:["Fifty electors","Twenty electors","Five electors","Fifteen electors"],ans:0},
+      {q:"The Chief Minister of a State in India is NOT eligible to vote in the Presidential election if",opts:["He is a candidate","He is yet to prove his majority on the floor of the Lower House","He is a member of the Upper House of the State Legislature","He is a member of the Lower House of the State Legislature"],ans:2},
+      {q:"The expression 'population' used in Presidential election formula refers to the population as ascertained by the",opts:["1991 Census","1981 Census","1971 Census","1961 Census"],ans:2},
+      {q:"Which of the following is NOT an essential qualification for the candidature of President?",opts:["Completion of 35 years","Educated","Qualified for election as a member of the House of the People","Citizen of India"],ans:1},
+      {q:"A Member of Parliament or a State Legislature can be elected as President but",opts:["He will have to resign from his seat before contesting the election","He will have to relinquish his seat within 6 months of his election","He will have to relinquish his seat as soon as he is elected","An MP can contest but an MLA cannot"],ans:2},
+      {q:"Which Article of the Indian Constitution prescribes eligibility conditions for re-election to the post of the President of India?",opts:["Article 52","Article 54","Article 55","Article 57"],ans:3},
+      {q:"If there is any dispute regarding the Presidential election, it can be referred to",opts:["Attorney General of India","Parliament","Supreme Court of India","None of the above"],ans:2},
+      {q:"Which of the following Presidents appeared before the Supreme Court when it was hearing an election dispute of the President?",opts:["Dr. Zakir Hussain","V.V. Giri","Fakharuddin Ali Ahmad","Neelam Sanjiva Reddy"],ans:1},
+      {q:"The President holds office for a term of 5 years from the date on",opts:["Which he/she is elected","Which is decided by Parliament","Which he enters upon his office","Which is decided by Election Commission"],ans:2},
+      {q:"To whom does the President of India address his resignation?",opts:["Speaker of the Lok Sabha","Vice-President of India","Chief Justice of India","Prime Minister of India"],ans:1},
+      {q:"The President of India can be removed from his post by",opts:["The Prime Minister of India","Lok Sabha","Chief Justice of India","Parliament"],ans:3},
+      {q:"Under which one of the following Articles is the procedure for removal of the President through impeachment laid down?",opts:["Article 53","Article 61","Article 74","Article 13"],ans:1},
+      {q:"The President of India can be removed from office even before the expiry of the term by",opts:["The political party in power","The Prime Minister","Through impeachment","Through trial by court"],ans:2},
+      {q:"By which House of Parliament may impeachment be imposed on President?",opts:["House of People","Council of States","By any House of Parliament","None of the above"],ans:2},
+      {q:"Which one of the following has the power to initiate the Motion of Impeachment of the President of India?",opts:["Both the Houses of the Parliament","Lok Sabha","Rajya Sabha","Speaker of the Lok Sabha"],ans:0}
+    ]
+  },
+  {
+    id:3, name:"CO-4: Constitution Essentials", icon:"🇮🇳",
+    desc:"Preamble, Fundamental Rights, DPSP & Duties overview",
+    color:"#8B5CF6",
+    questions:[
+      {q:"The Constituent Assembly of India was formed under the provisions of",opts:["Indian Independence Act, 1947","Cabinet Mission Plan, 1946","Government of India Act, 1935","Cripps Mission"],ans:1},
+      {q:"Who was the Chairman of the Drafting Committee of the Indian Constitution?",opts:["Jawaharlal Nehru","Rajendra Prasad","B.R. Ambedkar","Sardar Patel"],ans:2},
+      {q:"The first meeting of the Constituent Assembly was held on",opts:["26 January 1950","15 August 1947","9 December 1946","11 December 1946"],ans:2},
+      {q:"The Objectives Resolution was moved by",opts:["B.R. Ambedkar","Rajendra Prasad","Jawaharlal Nehru","Sardar Patel"],ans:2},
+      {q:"Which term was added to the Preamble by the 42nd Amendment Act?",opts:["Sovereign","Socialist","Republic","Democratic"],ans:1},
+      {q:"The Preamble declares India as a",opts:["Federal monarchy","Socialist secular democratic republic","Parliamentary democracy","Unitary state"],ans:1},
+      {q:"Fundamental Rights are enshrined in",opts:["Part II","Part III","Part IV","Part IVA"],ans:1},
+      {q:"Which Fundamental Right is called the 'heart and soul' of the Constitution?",opts:["Right to Equality","Right to Freedom","Right to Constitutional Remedies","Right to Religion"],ans:2},
+      {q:"Article 14 guarantees",opts:["Equality before law","Right to education","Right to religion","Right to property"],ans:0},
+      {q:"The Constituent Assembly became fully sovereign after",opts:["Cabinet Mission Plan","Cripps Mission","Indian Independence Act, 1947","Government of India Act, 1935"],ans:2},
+      {q:"The total number of members in the Constituent Assembly initially was",opts:["299","389","450","500"],ans:1},
+      {q:"The Constituent Assembly functioned as",opts:["A nominated body","A legislative council","A representative body","A temporary executive"],ans:2},
+      {q:"Who was elected as the permanent Chairman of the Constituent Assembly?",opts:["Jawaharlal Nehru","B.R. Ambedkar","Rajendra Prasad","Sardar Patel"],ans:2},
+      {q:"The Draft Constitution was published for public discussion in",opts:["1946","1947","1948","1949"],ans:2},
+      {q:"The Preamble reflects the",opts:["Legal rules","Political philosophy","Administrative structure","Judicial process"],ans:1},
+      {q:"The words 'We, the People of India' signify",opts:["Parliamentary supremacy","Popular sovereignty","Judicial authority","Federal dominance"],ans:1},
+      {q:"Which ideal in the Preamble relates to social justice?",opts:["Liberty","Equality","Fraternity","Justice"],ans:3},
+      {q:"Secularism in the Indian Constitution means",opts:["State religion","No religion","Equal respect for all religions","Control of religion by State"],ans:2},
+      {q:"Fraternity aims to promote",opts:["Economic growth","National unity and dignity","Legal equality","Judicial independence"],ans:1},
+      {q:"Fundamental Rights are justiciable means",opts:["They are advisory","They can be enforced by courts","They are optional","They are moral duties"],ans:1},
+      {q:"Right to Equality is guaranteed under Articles",opts:["12–14","14–18","19–22","23–24"],ans:1},
+      {q:"Untouchability is abolished under",opts:["Article 15","Article 16","Article 17","Article 18"],ans:2},
+      {q:"Right against exploitation prohibits",opts:["Forced labour","Child labour","Human trafficking","All of the above"],ans:3},
+      {q:"Freedom of speech and expression is subject to",opts:["Absolute freedom","Reasonable restrictions","Judicial approval","Executive discretion"],ans:1},
+      {q:"Article 21 guarantees",opts:["Right to education","Right to life and personal liberty","Right to privacy","Right to property"],ans:1},
+      {q:"Which right is available only to citizens?",opts:["Right to life","Right to equality before law","Freedom of speech","Right to religion"],ans:2},
+      {q:"Cultural and Educational Rights protect",opts:["Minorities","Women","Children","Workers"],ans:0},
+      {q:"The Right to Property is now",opts:["A Fundamental Right","A Legal Right","A Political Right","A Natural Right"],ans:1},
+      {q:"Habeas Corpus literally means",opts:["To be informed","To have the body produced","To prohibit action","To command authority"],ans:1},
+      {q:"DPSPs are contained in",opts:["Part III","Part IV","Part V","Part VI"],ans:1},
+      {q:"DPSPs are derived from",opts:["British Constitution","US Constitution","Irish Constitution","Canadian Constitution"],ans:2},
+      {q:"DPSPs aim to establish",opts:["Political democracy","Social and economic democracy","Judicial democracy","Administrative democracy"],ans:1},
+      {q:"DPSPs are",opts:["Enforceable","Justiciable","Non-justiciable","Mandatory"],ans:2},
+      {q:"Article 39 directs the State to secure",opts:["Religious freedom","Economic justice","Judicial independence","Federalism"],ans:1},
+      {q:"Village Panchayats are promoted under",opts:["Article 40","Article 42","Article 44","Article 48"],ans:0},
+      {q:"Uniform Civil Code is provided under",opts:["Article 39","Article 40","Article 44","Article 48"],ans:2},
+      {q:"Protection of environment is mentioned in",opts:["Fundamental Rights","DPSPs","Fundamental Duties","Both DPSPs and Fundamental Duties"],ans:3},
+      {q:"DPSPs serve as",opts:["Legal sanctions","Moral obligations","Guidelines to the State","Judicial commands"],ans:2},
+      {q:"Fundamental Duties were added by",opts:["24th Amendment","42nd Amendment","44th Amendment","52nd Amendment"],ans:1},
+      {q:"Fundamental Duties are contained in",opts:["Article 32","Article 36","Article 51A","Article 368"],ans:2},
+      {q:"The idea of Fundamental Duties was borrowed from",opts:["USA","UK","USSR","Canada"],ans:2},
+      {q:"Fundamental Duties apply to",opts:["Citizens only","Foreigners","Government","Judiciary"],ans:0},
+      {q:"Respect for the Constitution is a",opts:["Fundamental Right","Legal obligation","Fundamental Duty","DPSP"],ans:2},
+      {q:"Scientific temper is mentioned under",opts:["DPSPs","Fundamental Rights","Fundamental Duties","Preamble"],ans:2},
+      {q:"Protection of public property is a",opts:["Right","Duty","Privilege","Power"],ans:1},
+      {q:"Fundamental Duties are",opts:["Enforceable by courts","Non-enforceable","Penal in nature","Mandatory"],ans:1},
+      {q:"Harmony and brotherhood are promoted through",opts:["Rights","Duties","Powers","Privileges"],ans:1},
+      {q:"Fundamental Duties help in",opts:["Interpreting laws","Limiting Parliament","Strengthening democracy","Judicial review"],ans:2},
+      {q:"Fundamental Rights ensure",opts:["Political justice","Social justice","Individual liberty","Economic planning"],ans:2},
+      {q:"DPSPs complement",opts:["Fundamental Rights","Fundamental Duties","Judiciary","Executive"],ans:0},
+      {q:"Preamble acts as",opts:["Source of power","Key to Constitution","Enforcing law","Penal code"],ans:1},
+      {q:"Fundamental Duties were inspired by",opts:["Democratic ideals","Socialist ideology","Constitutional morality","Civic responsibility"],ans:3},
+      {q:"The balance between Fundamental Rights and DPSPs aims at",opts:["Welfare State","Police State","Judicial State","Federal State"],ans:0},
+      {q:"Which part reflects socio-economic goals?",opts:["Part III","Part IV","Part V","Part VI"],ans:1},
+      {q:"Fundamental Rights protect citizens against",opts:["Judiciary","Executive arbitrariness","Legislature only","Foreign powers"],ans:1},
+      {q:"The Constitution is described as",opts:["Rigid","Flexible","Partly rigid and partly flexible","Unwritten"],ans:2},
+      {q:"DPSPs are based on",opts:["Legal sanctions","Moral values","Political dominance","Judicial supremacy"],ans:1},
+      {q:"Fundamental Duties remind citizens of their",opts:["Powers","Responsibilities","Privileges","Immunities"],ans:1},
+      {q:"Indian Constitution establishes",opts:["Political autocracy","Parliamentary democracy","Presidential system","Monarchy"],ans:1},
+      {q:"Social justice is promoted through",opts:["Fundamental Rights only","DPSPs only","Both Fundamental Rights and DPSPs","Judiciary alone"],ans:2},
+      {q:"Equality of status is ensured by",opts:["Fundamental Rights","DPSPs","Preamble","Duties"],ans:2},
+      {q:"Welfare of people is the ultimate aim of",opts:["Judiciary","Constitution","Executive","Legislature"],ans:1},
+      {q:"The Indian Constitution reflects",opts:["Colonial dominance","Democratic aspirations","Executive supremacy","Judicial autocracy"],ans:1},
+      {q:"The President of India is elected by",opts:["Direct election","Parliament alone","Electoral College","State Legislatures only"],ans:2},
+      {q:"The President holds office for a term of",opts:["4 years","5 years","6 years","7 years"],ans:1},
+      {q:"The Vice-President of India is the ex-officio Chairman of",opts:["Lok Sabha","Rajya Sabha","Supreme Court","Council of States"],ans:1}
+    ]
+  }
+];
+
+// ══════════════════════════════════════════════
+//  APP STATE
+// ══════════════════════════════════════════════
+let settings = { shuffle:false, timer:true, palette:false };
+let state = {
+  setIdx:0, questions:[], currentIdx:0,
+  answers:[], score:0, skipped:0,
+  elapsed:0, elapsedTimer:null,
+  qTimer:null, qTimeLeft:30,
+  answered:false, done:false
+};
+let bestScores = [null,null,null,null]; // per set
+let reviewFilter = 'all';
+
+// ══════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════
+function init(){
+  renderSetCards();
+}
+
+function renderSetCards(){
+  const grid = document.getElementById('setsGrid');
+  grid.innerHTML = '';
+  SETS.forEach((s,i)=>{
+    const best = bestScores[i];
+    const bestTxt = best!==null ? `Best: ${best}%` : '';
+    const card = document.createElement('div');
+    card.className = 'set-card' + (best!==null?' best-score':'');
+    if(best!==null) card.dataset.score = bestTxt;
+    card.style.borderTopColor = s.color;
+    card.style.borderTopWidth = '3px';
+    card.innerHTML = `
+      <div class="set-icon">${s.icon}</div>
+      <h2>${s.name}</h2>
+      <p>${s.desc}</p>
+      <div class="set-meta">
+        <span class="meta-pill">📝 ${s.questions.length} Questions</span>
+        <span class="meta-pill">⏱ 30s/Q</span>
+      </div>
+      <button class="start-btn" onclick="startQuiz(${i})">Start Quiz →</button>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ══════════════════════════════════════════════
+//  SETTINGS
+// ══════════════════════════════════════════════
+function toggleSetting(key){
+  settings[key] = !settings[key];
+  document.getElementById(key+'Toggle').classList.toggle('on', settings[key]);
+}
+
+// ══════════════════════════════════════════════
+//  START QUIZ
+// ══════════════════════════════════════════════
+function startQuiz(setIdx){
+  state.setIdx = setIdx;
+  let qs = [...SETS[setIdx].questions];
+  if(settings.shuffle) qs = shuffle(qs);
+  state.questions = qs;
+  state.currentIdx = 0;
+  state.answers = new Array(qs.length).fill(null); // null=unanswered,-1=skipped
+  state.score = 0; state.skipped = 0;
+  state.elapsed = 0; state.answered = false; state.done = false;
+  document.getElementById('quizSetName').textContent = SETS[setIdx].name;
+  showScreen('quiz');
+  startElapsedTimer();
+  buildPalette();
+  showQuestion(0);
+}
+
+function buildPalette(){
+  const p = document.getElementById('qPalette');
+  p.innerHTML = '';
+  state.questions.forEach((_,i)=>{
+    const d = document.createElement('div');
+    d.className = 'q-dot';
+    d.textContent = i+1;
+    d.id = 'dot-'+i;
+    d.onclick = () => jumpTo(i);
+    p.appendChild(d);
+  });
+  document.getElementById('qPaletteSection').style.display = settings.palette?'block':'none';
+}
+
+function updateDot(idx, status){
+  const d = document.getElementById('dot-'+idx);
+  if(!d) return;
+  d.className = 'q-dot ' + status;
+}
+
+function jumpTo(idx){
+  if(!state.answered && state.answers[state.currentIdx]===null) return; // must answer first
+  clearQTimer();
+  state.currentIdx = idx;
+  state.answered = state.answers[idx]!==null;
+  showQuestion(idx);
+}
+
+// ══════════════════════════════════════════════
+//  SHOW QUESTION
+// ══════════════════════════════════════════════
+function showQuestion(idx){
+  const q = state.questions[idx];
+  const total = state.questions.length;
+  document.getElementById('qNum').textContent = idx+1;
+  document.getElementById('qTotal').textContent = total;
+  document.getElementById('statQNum').textContent = `${idx+1}/${total}`;
+  document.getElementById('progressFill').style.width = `${((idx+1)/total)*100}%`;
+
+  // Update dots
+  document.querySelectorAll('.q-dot').forEach((d,i)=>{
+    d.classList.toggle('current', i===idx);
+  });
+
+  // Question card
+  const card = document.getElementById('qCard');
+  card.classList.remove('fade-in');
+  void card.offsetWidth;
+  card.classList.add('fade-in');
+  document.getElementById('qText').textContent = q.q;
+
+  // Options
+  const opts = document.getElementById('optsList');
+  opts.innerHTML = '';
+  const labels = ['A','B','C','D'];
+  q.opts.forEach((o,i)=>{
+    const btn = document.createElement('div');
+    btn.className = 'opt';
+    btn.id = 'opt-'+i;
+    btn.innerHTML = `<div class="opt-label">${labels[i]}</div><div class="opt-text">${o}</div>`;
+    btn.onclick = () => selectAnswer(i);
+    opts.appendChild(btn);
+  });
+
+  // Feedback
+  const fb = document.getElementById('feedbackMsg');
+  fb.className = 'feedback-msg';
+  fb.textContent = '';
+
+  // If already answered, show result
+  const ans = state.answers[idx];
+  state.answered = (ans!==null);
+  if(state.answered && ans !== undefined){
+    showAnsweredState(idx, ans);
+  }
+
+  // Buttons
+  document.getElementById('nextBtn').disabled = !state.answered;
+  document.getElementById('skipBtn').style.display = state.answered ? 'none' : 'inline-flex';
+
+  // Timer
+  if(settings.timer && !state.answered){
+    startQTimer();
+  } else {
+    clearQTimer();
+    document.getElementById('timerSection').style.display = 'none';
+  }
+}
+
+function showAnsweredState(qIdx, userAns){
+  const q = state.questions[qIdx];
+  const opts = document.querySelectorAll('.opt');
+  opts.forEach(o=>o.classList.add('disabled'));
+  const fb = document.getElementById('feedbackMsg');
+
+  if(userAns === -1){
+    // skipped
+    opts[q.ans].classList.add('show-correct');
+    opts[q.ans].querySelector('.opt-label').style.background = 'rgba(34,197,94,0.2)';
+    fb.className = 'feedback-msg time-fb show';
+    fb.innerHTML = '⟳ Skipped — Correct answer highlighted';
+  } else if(userAns === q.ans){
+    opts[userAns].classList.add('correct');
+    fb.className = 'feedback-msg correct-fb show';
+    fb.innerHTML = '✓ Correct!';
+  } else {
+    opts[userAns].classList.add('wrong');
+    opts[q.ans].classList.add('show-correct');
+    fb.className = 'feedback-msg wrong-fb show';
+    fb.innerHTML = `✗ Wrong — Correct answer: <strong>${['A','B','C','D'][q.ans]}. ${q.opts[q.ans]}</strong>`;
+  }
+  document.getElementById('skipBtn').style.display = 'none';
+  document.getElementById('nextBtn').disabled = false;
+  document.getElementById('timerSection').style.display = 'none';
+  clearQTimer();
+}
+
+// ══════════════════════════════════════════════
+//  SELECT ANSWER
+// ══════════════════════════════════════════════
+function selectAnswer(optIdx){
+  if(state.answered) return;
+  state.answered = true;
+  clearQTimer();
+  const q = state.questions[state.currentIdx];
+  state.answers[state.currentIdx] = optIdx;
+
+  const isCorrect = (optIdx === q.ans);
+  if(isCorrect){
+    state.score++;
+    document.getElementById('statScore').textContent = state.score;
+    updateDot(state.currentIdx, 'answered-correct');
+  } else {
+    updateDot(state.currentIdx, 'answered-wrong');
+  }
+  showAnsweredState(state.currentIdx, optIdx);
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function skipQuestion(){
+  if(state.answered) return;
+  state.answered = true;
+  state.skipped++;
+  clearQTimer();
+  state.answers[state.currentIdx] = -1;
+  updateDot(state.currentIdx, 'skipped');
+  showAnsweredState(state.currentIdx, -1);
+}
+
+// ══════════════════════════════════════════════
+//  NEXT QUESTION
+// ══════════════════════════════════════════════
+function nextQuestion(){
+  clearQTimer();
+  const next = state.currentIdx + 1;
+  if(next >= state.questions.length){
+    endQuiz();
+  } else {
+    state.currentIdx = next;
+    state.answered = false;
+    showQuestion(next);
+  }
+}
+
+function endQuiz(){
+  clearElapsedTimer();
+  clearQTimer();
+  const total = state.questions.length;
+  const correct = state.score;
+  const wrong = state.answers.filter(a=>a!==null && a!==-1 && state.questions[state.answers.indexOf(a)] && a!==state.questions[state.answers.indexOf(a)].ans).length;
+  // Recount properly
+  let correctCount=0, wrongCount=0, skippedCount=0;
+  state.answers.forEach((a,i)=>{
+    if(a===null){ skippedCount++; }
+    else if(a===-1){ skippedCount++; }
+    else if(a===state.questions[i].ans){ correctCount++; }
+    else{ wrongCount++; }
+  });
+  const pct = Math.round((correctCount/total)*100);
+  const timeTaken = state.elapsed;
+
+  // Best score
+  if(bestScores[state.setIdx]===null || pct > bestScores[state.setIdx]){
+    bestScores[state.setIdx] = pct;
+  }
+
+  // Grade
+  let grade, gradeColor;
+  if(pct>=90){grade='🏆 Excellent!';gradeColor='#22C55E';}
+  else if(pct>=75){grade='🌟 Very Good';gradeColor='#3B82F6';}
+  else if(pct>=60){grade='👍 Good';gradeColor='var(--gold)';}
+  else if(pct>=40){grade='📖 Needs Work';gradeColor='#F59E0B';}
+  else{grade='📚 Keep Studying';gradeColor='var(--red)';}
+
+  // Populate results
+  document.getElementById('resSetName').textContent = SETS[state.setIdx].name;
+  document.getElementById('resTitle').textContent = 'Quiz Complete!';
+  document.getElementById('scoreGrade').textContent = grade;
+  document.getElementById('scoreGrade').style.color = gradeColor;
+  document.getElementById('resCorrect').textContent = correctCount;
+  document.getElementById('resWrong').textContent = wrongCount;
+  document.getElementById('resSkipped').textContent = skippedCount;
+  document.getElementById('resTime').textContent = formatTime(timeTaken);
+  document.getElementById('resAccuracy').textContent = pct+'%';
+  document.getElementById('resBest').textContent = bestScores[state.setIdx]+'%';
+
+  // Animate score
+  const circumference = 427.26;
+  const offset = circumference - (pct/100)*circumference;
+  const circle = document.getElementById('scoreCircle');
+  circle.style.stroke = gradeColor;
+
+  showScreen('results');
+  setTimeout(()=>{
+    document.getElementById('scorePct').textContent = '0%';
+    animateScore(0, pct);
+    setTimeout(()=>{ circle.style.strokeDashoffset = offset; }, 100);
+  }, 100);
+}
+
+function animateScore(from, to){
+  const el = document.getElementById('scorePct');
+  const step = (to-from)/60;
+  let cur = from;
+  const t = setInterval(()=>{
+    cur += step;
+    if(cur>=to){ cur=to; clearInterval(t); }
+    el.textContent = Math.round(cur)+'%';
+  }, 16);
+}
+
+// ══════════════════════════════════════════════
+//  REVIEW
+// ══════════════════════════════════════════════
+function showReview(){
+  showScreen('review');
+  renderReview();
+}
+
+function setFilter(f, btn){
+  reviewFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderReview();
+}
+
+function renderReview(){
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  const labels = ['A','B','C','D'];
+  state.questions.forEach((q,i)=>{
+    const userAns = state.answers[i];
+    let status;
+    if(userAns===null || userAns===-1) status='skipped';
+    else if(userAns===q.ans) status='correct';
+    else status='wrong';
+
+    if(reviewFilter!=='all' && reviewFilter!==status) return;
+
+    const item = document.createElement('div');
+    item.className = 'review-item';
+    const badge = {correct:'<span class="ri-badge ri-correct">✓ Correct</span>',wrong:'<span class="ri-badge ri-wrong">✗ Wrong</span>',skipped:'<span class="ri-badge ri-skipped">⟳ Skipped</span>'}[status];
+    item.innerHTML = `
+      <div class="review-q-num">Q${i+1} ${badge}</div>
+      <div class="review-q-text">${q.q}</div>
+      <div class="review-opts">
+        ${q.opts.map((o,j)=>{
+          let cls = '';
+          if(j===q.ans) cls='r-correct';
+          else if(j===userAns) cls='r-wrong';
+          return `<div class="review-opt ${cls}"><div class="r-lbl">${labels[j]}</div><div>${o}</div></div>`;
+        }).join('')}
+      </div>
+    `;
+    list.appendChild(item);
+  });
+  if(!list.children.length){
+    list.innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px">No questions match this filter.</p>';
+  }
+}
+
+function showResults(){
+  showScreen('results');
+}
+
+function retakeQuiz(){
+  startQuiz(state.setIdx);
+}
+
+function goHome(){
+  clearElapsedTimer();
+  clearQTimer();
+  renderSetCards();
+  showScreen('home');
+}
+
+function confirmExit(){
+  if(confirm('Exit quiz? Progress will be lost.')){
+    clearElapsedTimer();
+    clearQTimer();
+    goHome();
+  }
+}
+
+// ══════════════════════════════════════════════
+//  TIMERS
+// ══════════════════════════════════════════════
+function startElapsedTimer(){
+  clearElapsedTimer();
+  state.elapsed = 0;
+  state.elapsedTimer = setInterval(()=>{
+    state.elapsed++;
+    document.getElementById('statTime').textContent = formatTime(state.elapsed);
+  }, 1000);
+}
+
+function clearElapsedTimer(){
+  if(state.elapsedTimer){ clearInterval(state.elapsedTimer); state.elapsedTimer=null; }
+}
+
+function startQTimer(){
+  clearQTimer();
+  state.qTimeLeft = 30;
+  document.getElementById('timerSection').style.display = 'block';
+  updateTimerUI();
+  state.qTimer = setInterval(()=>{
+    state.qTimeLeft--;
+    updateTimerUI();
+    if(state.qTimeLeft<=0){
+      clearQTimer();
+      timeUp();
+    }
+  }, 1000);
+}
+
+function clearQTimer(){
+  if(state.qTimer){ clearInterval(state.qTimer); state.qTimer=null; }
+}
+
+function updateTimerUI(){
+  const fill = document.getElementById('timerFill');
+  const countdown = document.getElementById('timerCountdown');
+  const pct = (state.qTimeLeft/30)*100;
+  fill.style.width = pct+'%';
+  countdown.textContent = state.qTimeLeft;
+  fill.className = 'timer-fill' + (state.qTimeLeft<=10?' danger':state.qTimeLeft<=20?' warn':'');
+}
+
+function timeUp(){
+  if(state.answered) return;
+  // auto-skip
+  const fb = document.getElementById('feedbackMsg');
+  fb.className = 'feedback-msg time-fb show';
+  fb.innerHTML = '⏰ Time\'s up!';
+  state.answered = true;
+  state.skipped++;
+  state.answers[state.currentIdx] = -1;
+  updateDot(state.currentIdx, 'skipped');
+  showAnsweredState(state.currentIdx, -1);
+  document.getElementById('timerSection').style.display = 'none';
+}
+
+// ══════════════════════════════════════════════
+//  UTILS
+// ══════════════════════════════════════════════
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(name).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function formatTime(s){
+  const m = Math.floor(s/60), sec = s%60;
+  return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+
+function shuffle(arr){
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+// Start
+init();
+</script>
+</body>
+</html>
